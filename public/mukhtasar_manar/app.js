@@ -5,8 +5,19 @@
   const toggleGlossBtn = document.getElementById('toggle-gloss');
 
   toggleGlossBtn.addEventListener('click', () => {
-    const hidden = document.body.classList.toggle('hide-gloss');
-    toggleGlossBtn.textContent = hidden ? 'Show English' : 'Hide English';
+    const showAll = document.body.classList.toggle('show-all-gloss');
+    toggleGlossBtn.textContent = showAll ? 'Hover Only' : 'Show All English';
+  });
+
+  document.addEventListener('click', (e) => {
+    const clickedUnit = e.target.closest('.word-unit');
+    const prevActive = document.querySelector('.word-unit.is-active');
+    if (prevActive && prevActive !== clickedUnit) {
+      prevActive.classList.remove('is-active');
+    }
+    if (clickedUnit && !document.body.classList.contains('show-all-gloss')) {
+      clickedUnit.classList.toggle('is-active');
+    }
   });
 
   sectionJump.addEventListener('change', (e) => {
@@ -93,17 +104,22 @@
           arSpan.textContent = word.ar;
           unit.appendChild(arSpan);
 
+          const glossEl = document.createElement('span');
+          glossEl.className = 'word-gloss';
+
           const enSpan = document.createElement('span');
           enSpan.className = 'word-en';
           enSpan.textContent = word.en || '';
-          unit.appendChild(enSpan);
+          glossEl.appendChild(enSpan);
 
           if (word.note) {
             const noteBadge = document.createElement('span');
             noteBadge.className = 'word-note-badge';
             noteBadge.textContent = word.note;
-            unit.appendChild(noteBadge);
+            glossEl.appendChild(noteBadge);
           }
+
+          unit.appendChild(glossEl);
 
           lineEl.appendChild(unit);
         }
